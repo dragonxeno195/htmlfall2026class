@@ -1,0 +1,230 @@
+body{
+  margin: 0;
+  background-color: #000;
+  color: #fff;
+  font-family: "Playfair Display", Georgia, serif;
+}
+img{
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+h1, h2, h3{
+  font-family: "Playfair Display", Georgia, serif;
+  margin: 0;
+}
+p, a, li{
+  font-size: 1em;
+  text-decoration: none;
+  margin: 0;
+}
+
+/****************/
+/* Mobile first */
+/* Target Phone */
+/****************/
+main{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+  "frame"
+  "title"
+  "footer";
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #000;
+  padding: 10% 8% 6% 8%;
+}
+
+/* Framed scene */
+.photo-frame{
+  grid-area: frame;
+  margin: 0 0 6% 0;
+  border: solid 3px #fff;
+}
+.photo-frame img{
+  width: 100%;
+  height: auto;
+}
+
+/* Title and cast section */
+.title-area{
+  grid-area: title;
+  text-align: center;
+  margin-bottom: 8%;
+}
+.actors{
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12%;
+  margin-bottom: 2%;
+}
+.actors > p{
+  font-weight: 900;
+  font-size: 3.2vw;
+  line-height: 1.1;
+}
+.title-area h1{
+  font-weight: 900;
+  font-size: 15vw;
+  line-height: 0.95;
+  letter-spacing: -1px;
+  margin-bottom: 3%;
+  color: #cc2222;
+}
+.director{
+  font-family: "Six Caps", sans-serif;
+  font-size: 5vw;
+  letter-spacing: 1.5px;
+  color: #e6e6e6;
+}
+
+/* Bottom billing block */
+footer{
+  grid-area: footer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: "Six Caps", sans-serif;
+  color: #d4d4d4;
+}
+footer > p{
+  font-family: "Six Caps", sans-serif;
+  font-size: 4.5vw;
+  line-height: 1.05;
+  letter-spacing: 0.5px;
+}
+footer .small{
+  font-size: 0.6em;
+  color: #999;
+}
+footer > nav{
+  margin-top: 5%;
+}
+footer > nav > menu{
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+footer li{
+  padding: 0 12px;
+  font-family: Arial, sans-serif;
+  font-size: 0.75em;
+}
+footer > nav > menu > li > a{
+  color: #aaa;
+}
+footer > nav > menu > li > a:hover{
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Now our media queries */
+@media screen and (min-width: 480px){
+  .photo-frame{
+    border: solid 4px #fff;
+  }
+
+}
+
+@media screen and (min-width: 600px){
+  main{
+    padding: 8% 10% 5% 10%;
+  }
+  .actors > p{
+    font-size: 1.1em;
+  }
+  .title-area h1{
+    font-size: 5.5em;
+  }
+  .director{
+    font-size: 1.8em;
+  }
+  footer > p{
+    font-size: 1.5em;
+  }
+}
+
+@media screen and (min-width: 768px){
+  main{
+    padding: 7% 12% 5% 12%;
+  }
+  .photo-frame{
+    border: solid 5px #fff;
+    margin-bottom: 45px;
+  }
+  .title-area{
+    margin-bottom: 55px;
+  }
+  .actors{
+    margin-bottom: 12px;
+  }
+  .actors > p{
+    font-size: 1.3em;
+  }
+  .title-area h1{
+    font-size: 7.5em;
+    letter-spacing: -2px;
+    margin-bottom: 18px;
+  }
+  .director{
+    font-size: 2.2em;
+  }
+  footer > p{
+    font-size: 1.8em;
+  }
+  footer > nav{
+    margin-top: 30px;
+  }
+}
+
+@media screen and (min-width: 1024px){
+  main{
+    padding: 6% 14% 4% 14%;
+  }
+  .photo-frame{
+    border: solid 6px #fff;
+  }
+
+  .actors > p{
+    font-size: 1.6em;
+  }
+  .title-area h1{
+    font-size: 9.5em;
+  }
+  .director{
+    font-size: 2.6em;
+  }
+  footer > p{
+    font-size: 2.2em;
+  }
+  footer li{
+    font-size: 0.9em;
+  }
+}
+
+@media screen and (min-width: 1440px){
+  main{
+    padding: 5% 15% 4% 15%;
+  }
+  .photo-frame{
+    border: solid 8px #fff;
+  }
+
+  .actors > p{
+    font-size: 2em;
+  }
+  .title-area h1{
+    font-size: 12em;
+    letter-spacing: -3px;
+  }
+  .director{
+    font-size: 3.2em;
+  }
+  footer > p{
+    font-size: 2.7em;
+  }
+}
