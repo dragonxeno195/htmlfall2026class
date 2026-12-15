@@ -1,0 +1,718 @@
+/* ==========================================================================
+   ACME PRECISION PRODUCTS LTD. - HERITAGE CATALOG STYLESHEET (EST. 1986)
+   Palette: Warm Blueprint Paper, Dark Navy/Slate Ink, Machined Brass Accents
+   ========================================================================== */
+
+:root {
+  --bg-paper: #f5f2eb;
+  --bg-card: #fcfaf5;
+  --bg-blueprint: #e8edf2;
+  --ink-navy: #14213d;
+  --ink-slate: #33415c;
+  --ink-muted: #5c677d;
+  --accent-brass: #b5832d;
+  --accent-brass-dark: #8c621b;
+  --accent-brass-tint: #f3ead8;
+  --border-rule: #c8c2b6;
+  --border-navy: #14213d;
+  --status-ok: #1b6b45;
+  --status-ok-bg: #e4f3eb;
+  --status-warn: #9c2b23;
+  --status-warn-bg: #fbeaea;
+  --font-sans: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: "Consolas", "Courier New", monospace;
+  --max-width: 1140px;
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-paper);
+  background-image:
+    linear-gradient(to right, rgba(20, 33, 61, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 33, 61, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink-navy);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--ink-navy);
+  text-decoration: none;
+}
+
+/* Typography & Catalog Badges */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  color: var(--ink-navy);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.35rem;
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  font-size: 1.65rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--ink-navy);
+}
+
+h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  color: var(--ink-slate);
+}
+
+.mono-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-brass-dark);
+  background-color: var(--accent-brass-tint);
+  border: 1px solid var(--accent-brass);
+  padding: 0.2rem 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Global Header & Navigation (Injected by layout.js) */
+#site-header {
+  background-color: var(--ink-navy);
+  color: var(--bg-paper);
+  border-bottom: 4px solid var(--accent-brass);
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-mark {
+  display: flex;
+  flex-direction: column;
+  color: var(--bg-paper);
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--bg-paper);
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #d9c39e;
+  letter-spacing: 0.06em;
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--accent-brass);
+  color: var(--bg-paper);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.main-nav a {
+  display: block;
+  color: var(--bg-paper);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.main-nav a:hover {
+  border-color: var(--accent-brass);
+  color: #f3ead8;
+}
+
+.main-nav a.active {
+  background-color: var(--accent-brass);
+  color: var(--ink-navy);
+  font-weight: 700;
+}
+
+/* Global Footer (Injected by layout.js) */
+#site-footer {
+  background-color: var(--ink-navy);
+  color: #d8dee9;
+  border-top: 4px solid var(--accent-brass);
+  margin-top: auto;
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  font-size: 0.9rem;
+}
+
+.footer-inner h4 {
+  color: #f3ead8;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.65rem;
+}
+
+.footer-inner p,
+.footer-inner li {
+  color: #cbd5e1;
+  margin-bottom: 0.35rem;
+}
+
+.footer-inner ul {
+  list-style: none;
+}
+
+.footer-inner a {
+  color: #e5c994;
+}
+
+.footer-inner a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  text-align: center;
+  padding: 0.9rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.7rem 1.25rem;
+  border: 2px solid var(--ink-navy);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--ink-navy);
+  color: var(--bg-paper);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-brass);
+  border-color: var(--accent-brass-dark);
+  color: var(--ink-navy);
+}
+
+.btn-secondary {
+  background-color: var(--bg-card);
+  color: var(--ink-navy);
+}
+
+.btn-secondary:hover {
+  background-color: var(--accent-brass-tint);
+  border-color: var(--accent-brass-dark);
+}
+
+.btn-brass {
+  background-color: var(--accent-brass);
+  border-color: var(--accent-brass-dark);
+  color: var(--ink-navy);
+}
+
+.btn-brass:hover {
+  background-color: var(--ink-navy);
+  border-color: var(--ink-navy);
+  color: var(--bg-paper);
+}
+
+/* Hero Section (Home Page) */
+.hero-plate {
+  background-color: var(--bg-card);
+  border: 2px solid var(--ink-navy);
+  box-shadow: 6px 6px 0 var(--ink-navy);
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.blueprint-frame {
+  background-color: var(--bg-blueprint);
+  border: 1.5px solid var(--ink-navy);
+  padding: 1rem;
+  position: relative;
+}
+
+.blueprint-caption {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-navy);
+  border-top: 1px solid var(--ink-navy);
+  margin-top: 0.65rem;
+  padding-top: 0.45rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Metrics / Capability Strip */
+.spec-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.75rem;
+}
+
+.spec-box {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--ink-navy);
+  padding: 1rem;
+}
+
+.spec-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent-brass-dark);
+}
+
+.spec-label {
+  font-size: 0.85rem;
+  color: var(--ink-slate);
+}
+
+/* Catalog Grid & Cards */
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.catalog-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--ink-navy);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.catalog-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 5px 5px 0 var(--accent-brass);
+}
+
+.card-visual {
+  background-color: var(--bg-blueprint);
+  border-bottom: 1.5px solid var(--ink-navy);
+  padding: 1rem;
+}
+
+.card-body {
+  padding: 1.25rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.sku-line {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.35rem;
+}
+
+.card-meta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-rule);
+  padding: 0.5rem 0.65rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.card-footer {
+  padding: 0 1.25rem 1.25rem;
+}
+
+.card-footer .btn {
+  width: 100%;
+  text-align: center;
+}
+
+/* Filter Bar (Shop Page) */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-btn {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--ink-navy);
+  color: var(--ink-navy);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background-color: var(--ink-navy);
+  color: var(--bg-paper);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* Two-Column Layouts (About & Product Detail) */
+.two-col-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+
+.panel-box {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--ink-navy);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Interactive Spec & Drawing Inspector (Product Pages) */
+.inspector-stage {
+  background-color: var(--bg-blueprint);
+  border: 1.5px solid var(--ink-navy);
+  padding: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.inspector-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.inspector-tab {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 0.45rem 0.8rem;
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--ink-navy);
+  color: var(--ink-navy);
+  cursor: pointer;
+}
+
+.inspector-tab.active {
+  background-color: var(--accent-brass);
+  font-weight: 700;
+}
+
+.view-panel {
+  display: none;
+}
+
+.view-panel.active {
+  display: block;
+}
+
+.callout-note {
+  background-color: var(--accent-brass-tint);
+  border-left: 4px solid var(--accent-brass-dark);
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+/* Data Tables */
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.25rem;
+  font-size: 0.9rem;
+}
+
+.spec-table th,
+.spec-table td {
+  border: 1px solid var(--ink-navy);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+}
+
+.spec-table th {
+  background-color: var(--ink-navy);
+  color: var(--bg-paper);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.spec-table tr:nth-child(even) td {
+  background-color: var(--bg-paper);
+}
+
+/* Timeline List (About Page) */
+.timeline-list {
+  list-style: none;
+  border-left: 3px solid var(--accent-brass);
+  padding-left: 1.25rem;
+  margin: 1rem 0;
+}
+
+.timeline-list li {
+  margin-bottom: 1.15rem;
+  position: relative;
+}
+
+.timeline-year {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent-brass-dark);
+  display: block;
+}
+
+/* Contact Form & Commercial Preflight Auditor (Contact Page) */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  color: var(--ink-navy);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid var(--ink-navy);
+  background-color: #ffffff;
+  color: var(--ink-navy);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: 2px solid var(--accent-brass);
+}
+
+.preflight-box {
+  background-color: var(--bg-card);
+  border: 2px solid var(--ink-navy);
+  padding: 1.5rem;
+}
+
+.preflight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.85rem 0 1rem;
+}
+
+.audit-report {
+  border-top: 2px dashed var(--ink-navy);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+.audit-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  margin-bottom: 0.65rem;
+}
+
+.audit-badge.warn {
+  background-color: var(--status-warn-bg);
+  color: var(--status-warn);
+  border: 1px solid var(--status-warn);
+}
+
+.audit-badge.ok {
+  background-color: var(--status-ok-bg);
+  color: var(--status-ok);
+  border: 1px solid var(--status-ok);
+}
+
+.audit-list {
+  list-style: none;
+  margin: 0.65rem 0 1rem;
+}
+
+.audit-list li {
+  padding: 0.5rem 0.65rem;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  border-left: 4px solid var(--ink-navy);
+  background-color: var(--bg-paper);
+}
+
+.audit-list li.item-missing {
+  border-left-color: var(--status-warn);
+  background-color: var(--status-warn-bg);
+  color: var(--status-warn);
+}
+
+.audit-list li.item-pass {
+  border-left-color: var(--status-ok);
+  background-color: var(--status-ok-bg);
+  color: var(--status-ok);
+}
+
+.rfq-confirmation {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  background-color: var(--status-ok-bg);
+  border: 1.5px solid var(--status-ok);
+  color: var(--ink-navy);
+}
+
+/* Responsive Media Queries */
+@media (max-width: 900px) {
+  .hero-plate,
+  .two-col-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .spec-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: 1.85rem;
+  }
+
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .main-nav {
+    width: 100%;
+    display: none;
+  }
+
+  .main-nav.open {
+    display: block;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+  }
+
+  .catalog-grid,
+  .spec-strip {
+    grid-template-columns: 1fr;
+  }
+}
