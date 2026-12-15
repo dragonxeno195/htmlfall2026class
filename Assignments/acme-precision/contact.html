@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Acme Precision Products Ltd. in North York, ON or run our Blueprint Preflight Auditor before submitting a batch RFQ.">
+  <title>RFQ &amp; Blueprint Preflight | Acme Precision Products Ltd.</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/layout.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <span class="mono-tag">ESTIMATING DESK &bull; 40 MILLWICK DR., TORONTO</span>
+    <h1>Batch RFQ &amp; Blueprint Preflight Check</h1>
+    <p>
+      Just like commercial prepress checks print files for bleed and resolution before hitting the
+      press, our Blueprint Preflight Auditor inspects your engineering drawing for missing material,
+      thread, and tolerance callouts before our machinists quote your run.
+    </p>
+
+    <div class="two-col-layout">
+      <!-- Left Column: Prepress-Style Blueprint Preflight Auditor -->
+      <section class="preflight-box" aria-labelledby="preflight-heading">
+        <span class="mono-tag">STEP 1 &bull; AUTOMATED DRAWING AUDIT</span>
+        <h2 id="preflight-heading">Blueprint Preflight Auditor</h2>
+        <p>
+          Upload a part drawing (`.pdf`, `.step`, `.dxf`) to verify required shop-floor specs—or
+          click the demo button below to simulate uploading an incomplete engineering print and see
+          what is missing.
+        </p>
+
+        <div class="form-group">
+          <label for="drawing-upload">Select Engineering Print / CAD File</label>
+          <input type="file" id="drawing-upload" name="drawing-upload" accept=".pdf,.step,.stp,.dxf,.dwg,.igs,.iges">
+        </div>
+
+        <div class="preflight-actions">
+          <button type="button" class="btn btn-brass" id="simulate-upload-btn">
+            Simulate Sample Drawing Upload (Demo)
+          </button>
+        </div>
+
+        <!-- Dynamic Audit Results Injected by main.js -->
+        <div id="preflight-report" class="is-hidden" aria-live="polite"></div>
+
+        <hr>
+        <h3>Direct Plant Coordinates</h3>
+        <p>
+          <strong>Acme Precision Products Ltd.</strong><br>
+          Unit #2, 40 Millwick Dr., Toronto (North York), ON M9L 1Y3<br>
+          <strong>Phone:</strong> 416-916-3904 &bull; <strong>Fax:</strong> 416-916-3897<br>
+          <strong>Email:</strong> <a href="mailto:info@acmeprecision.ca">info@acmeprecision.ca</a><br>
+          <strong>Shop Hours:</strong> Monday &ndash; Friday, 7:00 AM &ndash; 5:00 PM
+        </p>
+      </section>
+
+      <!-- Right Column: Batch Quote Request Form -->
+      <section class="panel-box" aria-labelledby="rfq-heading">
+        <span class="mono-tag">STEP 2 &bull; SUBMIT PRODUCTION RFQ</span>
+        <h2 id="rfq-heading">Request for Quote</h2>
+
+        <form id="rfq-form" action="#" method="post">
+          <div class="form-group">
+            <label for="company-name">Company or Buyer Name *</label>
+            <input type="text" id="company-name" name="company-name" placeholder="e.g., Northern Fluid Power Inc." required>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email">Work Email *</label>
+            <input type="email" id="contact-email" name="contact-email" placeholder="buyer@company.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="part-line">Catalog Product Line or Custom Run</label>
+            <select id="part-line" name="part-line">
+              <option value="SKU-8601">SKU-8601 &mdash; High-Pressure Hydraulic Fittings</option>
+              <option value="SKU-8602">SKU-8602 &mdash; Pneumatic Couplers &amp; Valve Bodies</option>
+              <option value="SKU-8603">SKU-8603 &mdash; Ground Drive Shafts &amp; Dowel Pins</option>
+              <option value="CUSTOM-PRINT">Custom Print / Multi-Spindle Job</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="batch-qty">Estimated Batch Quantity (100 &ndash; 500,000 pcs)</label>
+            <input type="number" id="batch-qty" name="batch-qty" min="100" max="500000" step="50" value="500" required>
+          </div>
+
+          <div class="form-group">
+            <label for="project-notes">Material Alloy, Tolerance (&plusmn;0.001&quot;) &amp; Thread Specs</label>
+            <textarea id="project-notes" name="project-notes" rows="6" placeholder="Specify alloy grade, thread pitch, surface finish, or run the Preflight Auditor on the left to auto-fill missing specs..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Submit Batch RFQ</button>
+        </form>
+
+        <!-- Dynamic Confirmation Summary Injected by main.js -->
+        <div id="rfq-confirmation" class="rfq-confirmation is-hidden" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+</body>
+</html>
